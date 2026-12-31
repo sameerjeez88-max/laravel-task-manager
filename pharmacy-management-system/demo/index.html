@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmacy Management System — Live Demo</title><style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+:root{--brand:#0f766e;--brand2:#f59e0b;--bg:#f4f7f7;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0}
+body.dark{--bg:#0b1220;--card:#111c2e;--text:#e5eef8;--muted:#94a3b8;--line:#22314a}
+body{background:var(--bg);color:var(--text);transition:.25s}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,var(--brand),#083f3a);color:#fff;padding:24px 18px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:12px;align-items:center;margin-bottom:28px}
+.logo img{width:46px;height:46px;border-radius:12px;background:#fff;object-fit:cover}
+.logo b{font-size:17px;display:block}.logo span{font-size:12px;opacity:.85}
+nav a{display:block;color:#e6fffa;text-decoration:none;padding:11px 12px;border-radius:10px;margin:4px 0;font-size:14px}
+nav a.active,nav a:hover{background:rgba(255,255,255,.16)}
+main{padding:26px;max-width:1180px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:28px}.sub{color:var(--muted);margin-top:5px}
+.btn{background:var(--brand);color:#fff;border:0;padding:11px 16px;border-radius:11px;cursor:pointer;font-weight:600}
+.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.card small{color:var(--muted)}.card h2{font-size:27px;margin:7px 0}.pill{display:inline-block;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);margin:5px 0 11px}
+label{font-size:13px;color:var(--muted);font-weight:600}
+.qr{height:150px;border:2px dashed var(--brand);border-radius:16px;display:grid;place-items:center;font-size:44px;background:color-mix(in srgb,var(--brand) 7%,transparent)}
+footer{color:var(--muted);font-size:13px;margin:22px 0;text-align:center}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}nav{display:flex;overflow:auto}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}main{padding:18px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><div class="layout">
+<aside><div class="logo"><img id="logoImg" alt="logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23f59e0b'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle'%3E💊%3C/text%3E%3C/svg%3E">
+<div><b id="bizName">Your Pharmacy Name</b><span id="bizAddr">123 Main Street, Your City</span></div></div>
+<nav><a href="#" class="active">📊 Dashboard</a><a href="#" class="">💊 Medicines</a><a href="#" class="">🧾 POS Billing</a><a href="#" class="">⚠️ Expiry Alerts</a><a href="#" class="">🚚 Suppliers</a><a href="#" class="">📈 Reports</a><a href="#" class="">⚙️ Settings</a></nav></aside>
+<main>
+<div class="top"><div><h1>💊 Pharmacy Management System</h1><p class="sub">Inventory, expiry alerts, POS billing and suppliers · Demo data — design preview, no setup needed.</p></div>
+<div><button class="btn alt" id="themeBtn">🌙 Dark / Light</button> <button class="btn">🛒 New POS Sale</button></div></div>
+<section class="grid"><div class="card"><small>Medicines in stock</small><h2>1,920</h2><span class="pill">Across 340 batches</span></div><div class="card"><small>Expiring in 30 days</small><h2>17</h2><span class="pill">Action needed</span></div><div class="card"><small>Sales today</small><h2>$842</h2><span class="pill">96 bills</span></div><div class="card"><small>Low stock items</small><h2>23</h2><span class="pill">Reorder suggested</span></div></section>
+<section class="cols">
+<div class="card"><h3>⚠️ Expiry alerts</h3><table><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Days left</th></tr><tr><td>Vitamin C 500mg</td><td>B2</td><td>2026-12-20</td><td>Expired</td></tr><tr><td>Paracetamol 500mg</td><td>B1</td><td>2027-02-01</td><td>17 days</td></tr><tr><td>Amoxicillin 250mg</td><td>B7</td><td>2027-02-10</td><td>26 days</td></tr><tr><td>Ibuprofen 400mg</td><td>B3</td><td>2027-03-01</td><td>45 days</td></tr></table></div>
+<div>
+<div class="card"><h3>🎨 Try your own branding</h3><p class="sub">Client apna logo, naam, address aur color yahin laga kar live dekh sakta hai.</p><br>
+<label>Business name</label><input id="name" value="Your Pharmacy Name">
+<label>Address</label><input id="addr" value="123 Main Street, Your City">
+<label>Logo upload</label><input id="logoFile" type="file" accept="image/*">
+<label>Brand color</label><input id="color" type="color" value="#16a34a"></div>
+<div class="card" style="margin-top:16px"><h3>🧾 Fast POS billing</h3><br><div class="qr">🛒</div><p class="sub" style="margin-top:10px">Barcode search, discount and tax in seconds — branded thermal receipt with pharmacy logo and address.</p></div>
+</div></section>
+<footer>Built by Rana Yasir · FastekDot · <a href="https://ranayasir.unaux.com">Portfolio</a> · <a href="https://www.upwork.com/freelancers/~01dec974b9b3b9f5b8">Hire on Upwork</a></footer>
+</main></div><script>
+const $=id=>document.getElementById(id);
+function applyBrand(){document.documentElement.style.setProperty('--brand',$('color').value);
+ $('bizName').textContent=$('name').value||'Your Business';
+ $('bizAddr').textContent=$('addr').value||'Your address';
+ const f=$('logoFile').files[0]; if(f){$('logoImg').src=URL.createObjectURL(f);}}
+['name','addr','color','logoFile'].forEach(id=>$(id).addEventListener('input',applyBrand));
+$('themeBtn').onclick=()=>document.body.classList.toggle('dark');
+</script></body></html>

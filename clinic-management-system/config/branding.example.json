@@ -1,0 +1,21 @@
+{
+  "businessName": "Your Clinic Name",
+  "logoUrl": "/images/logo.png",
+  "faviconUrl": "/images/favicon.png",
+  "address": "123 Main Street, Your City, Country",
+  "phone": "+1 555 000 0000",
+  "whatsapp": "+1 555 000 0000",
+  "email": "care@yourclinic.example",
+  "website": "https://yourbusiness.example",
+  "currency": "USD",
+  "timezone": "UTC",
+  "primaryColor": "#0f766e",
+  "secondaryColor": "#f59e0b",
+  "invoiceFooter": "Get well soon.",
+  "socialLinks": {
+    "facebook": "",
+    "instagram": "",
+    "x": "",
+    "linkedin": ""
+  }
+}
