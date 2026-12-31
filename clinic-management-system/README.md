@@ -33,9 +33,9 @@ The client's logo and address then show **automatically** on prescription prints
 
 ## 🎨 Live Demo — design bina setup ke dekhein
 
-![Demo](https://img.shields.io/badge/Live_Demo-Open_in_Browser-success?style=for-the-badge) ![Responsive](https://img.shields.io/badge/Responsive-Mobile_%2B_Desktop-blue?style=for-the-badge) ![Dark Mode](https://img.shields.io/badge/Dark_%2F_Light-Yes-black?style=for-the-badge)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_in_Browser-success?style=for-the-badge)](https://raw.githack.com/sameerjeez88-max/laravel-task-manager/main/clinic-management-system/demo/index.html) ![Responsive](https://img.shields.io/badge/Responsive-Mobile_%2B_Desktop-blue?style=for-the-badge) ![Dark Mode](https://img.shields.io/badge/Dark_%2F_Light-Yes-black?style=for-the-badge)
 
-**Koi setup nahi chahiye** — bas [`demo/index.html`](demo/index.html) browser mein kholein aur pura dashboard design live dekhein:
+**Koi setup nahi chahiye** — bas **[▶ Live Demo kholein](https://raw.githack.com/sameerjeez88-max/laravel-task-manager/main/clinic-management-system/demo/index.html)** aur pura dashboard design live dekhein (ya local [`demo/index.html`](demo/index.html) file kholein):
 
 - 🖥️ Modern dashboard: sidebar, KPI cards, data table — mobile par bhi perfect (responsive)
 - 🌙 Dark / light mode one-click toggle
