@@ -13,6 +13,26 @@ Built by **Rana Yasir** — Senior Full-Stack Developer & UI/UX Lead, Founder of
 - ✅ Billing & invoice: room charges, services, tax and balance due
 - ✅ Admin dashboard: occupancy, arrivals/departures, revenue KPIs
 - ✅ QR code generation sample with signed room payloads
+- ✅ **White-label client branding**: own logo, address, colors — no code change
+
+## 🏷️ White-label / Client Branding
+
+![White Label](https://img.shields.io/badge/White--Label-Yes-success?style=for-the-badge) ![No Code](https://img.shields.io/badge/No_Code_Needed-blue?style=for-the-badge) ![Etsy Ready](https://img.shields.io/badge/Etsy_Ready-orange?style=for-the-badge)
+
+**Buyer makes it fully their own — bina code change kiye.** From **Admin → Settings → Branding** the client adds:
+
+- 🏢 Business name, 📍 address, 📞 phone, 💬 WhatsApp, ✉️ email, 🌐 website
+- 🖼️ **Logo upload** + favicon
+- 🎨 Primary / secondary brand colors (whole UI re-themes automatically)
+- 💱 Currency, 🕐 timezone, 🧾 invoice footer text, 🔗 social links
+
+The client's logo and address then show **automatically** on guest QR pages, printed invoices, admin panel and emails.
+
+- Sample config: [`config/branding.example.json`](config/branding.example.json)
+- Settings form: `resources/views/admin/settings/branding.blade.php`
+- Controller: `app/Http/Controllers/Admin/BrandingSettingsController.php`
+- Validation + rendering logic (tested): `src/branding.js`
+- Common pattern for all saleable projects: [`docs/WHITE-LABEL-BRANDING.md`](docs/WHITE-LABEL-BRANDING.md)
 
 ## 🏗️ Architecture
 ```text
@@ -49,7 +69,7 @@ console.log(invoiceTotal(12000,3,2500,0.16));
 
 ## 🧪 Testing
 ```bash
-node --test src/index.test.js
+node --test src/index.test.js src/branding.test.js
 ```
 
 ## 🗺️ Roadmap
