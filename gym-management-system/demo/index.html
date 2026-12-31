@@ -48,6 +48,22 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none}
 .bottomnav a.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
 @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:48px 40px}}
 @media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1.55fr 1fr}.bottomnav{left:50%;right:auto;transform:translateX(-50%);max-width:760px;width:calc(100% - 24px)}footer{padding-bottom:120px}}
+
+/* Mobile overflow hard fix */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{position:relative}
+.wrap{width:100%;max-width:1120px}
+.grid,.cols{grid-template-columns:minmax(0,1fr)}
+.grid>*,.cols>*,.card,.hero,section,header,footer{min-width:0;max-width:100%}
+.card{overflow:hidden}
+.tbl{margin:14px 0 0;padding:0 0 8px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{min-width:0}
+th,td{white-space:normal;overflow-wrap:anywhere}
+input,input[type=color],input[type=file]{width:100%;max-width:100%;min-width:0}
+p,h1,h2,h3,span,b,label,td,th{overflow-wrap:anywhere}
+.bottomnav{max-width:calc(100vw - 24px)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}table{min-width:430px}th,td{white-space:nowrap}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
 </style></head>
 <body>
 <header><div class="wrap bar">
