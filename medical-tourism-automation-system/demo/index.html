@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Medical Tourism Automation — Live Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--brand:#0d9488;--brand2:#f97316;--bg:#f4f8f7;--card:#fff;--text:#0f2530;--muted:#5b7480;--line:#e2eeea;--shadow:0 14px 34px rgba(13,80,72,.13)}
+body.dark{--bg:#0a1a1e;--card:#12262b;--text:#eaf6f4;--muted:#9db8b4;--line:#1f3a40;--shadow:0 14px 34px rgba(0,0,0,.4)}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 16px 120px}
+.bar{display:flex;align-items:center;gap:12px;padding:14px 0;position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.logo .mark{width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:var(--shadow)}
+.logo b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:19px;cursor:pointer}
+.hero{position:relative;overflow:hidden;border-radius:28px;margin:14px 0;padding:36px 24px;color:#fff;background:radial-gradient(560px 300px at 110% -10%,rgba(255,255,255,.35),transparent 60%),linear-gradient(120deg,var(--brand),#0ea5a4 55%,var(--brand2));background-size:160% 160%;animation:grad 9s ease infinite}
+@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.hero h1{font-size:clamp(29px,7vw,50px);line-height:1.08;letter-spacing:-.02em;margin:16px 0 12px;overflow-wrap:break-word}
+.hero p{font-size:clamp(15px,3.8vw,18px);opacity:.95;max-width:640px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border:0;border-radius:999px;background:#fff;color:#0b5a52;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);min-width:0;max-width:100%;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.kpi small{color:var(--muted);font-weight:700;font-size:13.5px}.kpi h2{font-size:36px;letter-spacing:-.02em;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;background:color-mix(in srgb,var(--brand) 13%,transparent);color:var(--brand);padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800}
+h3{font-size:19px}.sub{color:var(--muted);font-size:14.5px;margin-top:6px;overflow-wrap:anywhere}
+.screen{display:none}.screen.active{display:block;animation:slideIn .38s cubic-bezier(.22,1.2,.36,1)}
+@keyframes slideIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+.item{display:flex;align-items:center;gap:13px;padding:15px 4px;border-bottom:1px solid var(--line);cursor:pointer;min-width:0}
+.item:last-child{border-bottom:0}
+.avatar{width:48px;height:48px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 18%,transparent),color-mix(in srgb,var(--brand2) 18%,transparent))}
+.item .meta{flex:1;min-width:0}.item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item span{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heart{position:relative;width:42px;height:42px;flex:0 0 auto;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;overflow:hidden;font-size:18px;color:#cbd5d1}
+.heart .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#fb7185,#e11d48);transition:height .45s cubic-bezier(.22,1.2,.36,1)}
+.heart.on .fill{height:100%}.heart i{position:relative;z-index:1;font-style:normal}.heart.on i{color:#fff}
+.heart.on{animation:pop .4s}@keyframes pop{40%{transform:scale(1.22)}}
+input,select{width:100%;max-width:100%;min-width:0;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);font-size:16px}
+label{display:block;font-size:13.5px;color:var(--muted);font-weight:800;margin:14px 0 6px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.bubble{max-width:86%;padding:12px 15px;border-radius:18px;font-size:14.5px;line-height:1.45;animation:slideIn .35s}
+.bubble.bot{background:color-mix(in srgb,var(--brand) 12%,transparent);border-bottom-left-radius:6px;align-self:flex-start}
+.bubble.me{background:linear-gradient(135deg,var(--brand),#0ea5a4);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:18px}
+.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.barcol .col{width:100%;max-width:44px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--brand2),var(--brand));height:0;transition:height 1s cubic-bezier(.22,1,.36,1)}
+.barcol span{font-size:11.5px;color:var(--muted);font-weight:700}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.swatch{width:44px;height:44px;border-radius:999px;border:3px solid transparent;cursor:pointer}
+.swatch.on{border-color:var(--text)}
+.switch{position:relative;width:56px;height:32px;flex:0 0 auto;border-radius:999px;border:0;background:#cbd5d1;cursor:pointer;transition:background .3s}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:999px;background:#fff;transition:left .3s cubic-bezier(.22,1.4,.36,1)}
+.switch.on{background:var(--brand)}.switch.on::after{left:28px}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.rowline:last-child{border-bottom:0}
+.savebtn{width:100%;margin-top:18px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+.savebtn .prog{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35)}
+.bottomnav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:calc(100vw - 24px);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:0 16px 40px rgba(11,18,32,.2)}
+.tabs{position:relative;display:flex}
+.tabpill{position:absolute;top:0;bottom:0;border-radius:17px;background:linear-gradient(135deg,var(--brand),#0ea5a4);transition:left .32s cubic-bezier(.34,1.45,.64,1),width .32s cubic-bezier(.34,1.45,.64,1)}
+.tab{position:relative;z-index:1;flex:1;min-width:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;padding:8px 4px;border-radius:17px;font-size:12px;font-weight:800;color:var(--muted);transition:color .25s}
+.tab.on{color:#fff}.tab .ic{font-size:19px}
+.sheetwrap{position:fixed;inset:0;z-index:80;display:none}
+.sheetwrap.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(6,24,28,.45);opacity:0;transition:opacity .3s}
+.sheetwrap.open .scrim{opacity:1}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .42s cubic-bezier(.22,1.15,.36,1)}
+.sheetwrap.open .sheet{transform:none}
+.grab{width:46px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 16px}
+#app{transition:transform .42s cubic-bezier(.22,1.15,.36,1),filter .42s;transform-origin:center top}
+#app.receded{transform:scale(.92);filter:brightness(.72)}
+.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center;min-width:0}
+.stat b{display:block;font-size:17px}.stat span{font-size:11.5px;color:var(--muted);font-weight:700}
+.holdbtn{width:100%;min-height:56px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:900;font-size:16px;cursor:pointer;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.holdbtn .prog{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.4)}
+.holdbtn span{position:relative;z-index:1}
+.check{width:74px;height:74px;margin:8px auto;display:none}
+.check circle{fill:none;stroke:var(--brand);stroke-width:4;stroke-dasharray:220;stroke-dashoffset:220}
+.check path{fill:none;stroke:var(--brand);stroke-width:6;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60}
+.check.show{display:block}.check.show circle{animation:draw .6s forwards}.check.show path{animation:draw .45s .45s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#skeleton{position:fixed;inset:0;z-index:100;background:var(--bg);padding:22px 16px;transition:opacity .2s}
+#skeleton.gone{opacity:0;pointer-events:none}
+.sk{border-radius:20px;background:linear-gradient(100deg,var(--line) 40%,color-mix(in srgb,var(--line) 45%,#fff) 50%,var(--line) 60%);background-size:220% 100%;animation:shimmer 1.15s infinite;margin-bottom:14px}
+@keyframes shimmer{to{background-position:-120% 0}}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:26px 10px 10px}
+footer a{color:var(--brand);font-weight:800;text-decoration:none}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:48px 40px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.bottomnav{left:50%;right:auto;transform:translateX(-50%);width:min(760px,calc(100% - 24px))}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<div id="skeleton"><div class="sk" style="height:52px"></div><div class="sk" style="height:210px"></div><div class="sk" style="height:120px"></div><div class="sk" style="height:120px"></div></div>
+<div id="app"><div class="wrap">
+<header class="bar">
+  <div class="logo"><div class="mark">✈️</div><div><b id="bizName">Your Medical Tourism Brand</b><span id="bizAddr">Patient coordination, worldwide</span></div></div>
+  <button class="iconbtn" id="darkBtn" aria-label="Dark mode">🌙</button>
+</header>
+
+<section class="screen active" data-screen="home">
+  <div class="hero">
+    <span class="tag">Medical Tourism Automation</span>
+    <h1>Patients enquire. System coordinates. Doctors treat.</h1>
+    <p>Website chatbot collects country, treatment, location and budget. AI calling agent coordinates follow-ups — never medical advice. Reminders, documents and travel stages in one dashboard.</p>
+    <div class="cta"><button class="btn" onclick="goTab(1)">💬 Try patient chatbot</button><button class="btn ghost" onclick="goTab(2)">📊 View dashboard</button></div>
+  </div>
+  <div class="grid">
+    <div class="card kpi reveal"><small>New enquiries</small><h2 data-count="128">0</h2><span class="pill">Demo data</span></div>
+    <div class="card kpi reveal"><small>Qualified patients</small><h2 data-count="64">0</h2><span class="pill">Chatbot + call verified</span></div>
+    <div class="card kpi reveal"><small>Consultations booked</small><h2 data-count="41">0</h2><span class="pill">Reminders on</span></div>
+    <div class="card kpi reveal"><small>Travel ready</small><h2 data-count="17">0</h2><span class="pill">Visa + stay arranged</span></div>
+  </div>
+  <div class="card reveal"><h3>🧭 Coordination journey</h3><p class="sub">Enquiry → Qualified → Consultation → Documents → Travel ready → Arrived. Har stage par automatic reminder: reports, consultation, visa aur accommodation checklist.</p></div>
+</section>
+
+<section class="screen" data-screen="patients">
+  <div class="card"><h3>💬 Patient chatbot intake</h3><p class="sub">Demo conversation — chatbot sirf coordination details leta hai, medical advice nahi deta.</p>
+    <div class="chat" id="chat">
+      <div class="bubble bot">Assalam-o-Alaikum! Which country are you travelling from?</div>
+      <div class="bubble me">UAE</div>
+      <div class="bubble bot">Which treatment are you enquiring about? A doctor will advise you in consultation.</div>
+      <div class="bubble me">Knee replacement</div>
+      <div class="bubble bot">Preferred city and approximate budget band?</div>
+      <div class="bubble me">Lahore, mid budget</div>
+      <div class="bubble bot">Thank you! Our coordination team will call you to book your doctor consultation. ✅</div>
+    </div>
+    <label>Try it — type your country</label>
+    <input id="chatInput" placeholder="e.g. Saudi Arabia" autocomplete="off">
+  </div>
+  <div class="card" style="margin-top:14px"><h3>🧑‍🤝‍🧑 Patients</h3><p class="sub">Tap a patient for detail sheet. Demo data.</p><div id="patientList"></div></div>
+</section>
+
+<section class="screen" data-screen="insights">
+  <div class="card"><h3>📊 Central dashboard</h3><p class="sub">Enquiries by stage this month (demo data)</p>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="grid">
+    <div class="card kpi"><small>Missed consultations</small><h2 data-count="6">0</h2><span class="pill">Auto follow-up sent</span></div>
+    <div class="card kpi"><small>Reminders sent</small><h2 data-count="312">0</h2><span class="pill">WhatsApp + email</span></div>
+  </div>
+  <div class="card"><h3>🔔 Recent activity</h3><p class="sub">• Consultation reminder sent — reports checklist attached<br>• Missed consultation follow-up call queued<br>• Visa documents verified, accommodation confirmed<br>• AI calling agent completed coordination call (no medical advice)</p></div>
+</section>
+
+<section class="screen" data-screen="settings">
+  <div class="card"><h3>🎨 Try your own branding</h3><p class="sub">Client apna naam, address aur color yahin laga kar dekh sakta hai — bina code change kiye.</p>
+    <label>Business name</label><input id="nameInput" value="Your Medical Tourism Brand">
+    <label>Address / tagline</label><input id="addrInput" value="Patient coordination, worldwide">
+    <label>Brand color</label>
+    <div class="swatches" id="swatches"></div>
+    <div class="rowline"><div><b>Chatbot intake</b><p class="sub">Website enquiry collection</p></div><button class="switch on" aria-label="toggle"></button></div>
+    <div class="rowline"><div><b>AI calling coordination</b><p class="sub">Follow-up calls, no medical advice</p></div><button class="switch on" aria-label="toggle"></button></div>
+    <div class="rowline"><div><b>Missed consultation follow-up</b><p class="sub">Automatic reschedule message</p></div><button class="switch on" aria-label="toggle"></button></div>
+    <button class="btn savebtn" id="saveBtn"><span class="prog"></span><span id="saveLabel">Save branding</span></button>
+  </div>
+</section>
+
+<footer>Demo data only — coordination system, not medical advice.<br>
+<a href="https://www.upwork.com/freelancers/~01dec974b9b3b9f5b8">Hire on Upwork</a> · <a href="https://ranayasir.unaux.com">Portfolio</a></footer>
+</div></div>
+
+<nav class="bottomnav"><div class="tabs" id="tabs"><div class="tabpill" id="tabPill"></div>
+<button class="tab on"><span class="ic">🏠</span>Home</button>
+<button class="tab"><span class="ic">💬</span>Patients</button>
+<button class="tab"><span class="ic">📊</span>Insights</button>
+<button class="tab"><span class="ic">⚙️</span>Settings</button>
+</div></nav>
+
+<div class="sheetwrap" id="sheetWrap"><div class="scrim" onclick="closeSheet()"></div>
+<div class="sheet"><div class="grab"></div>
+<h3 id="sheetName">Patient</h3><p class="sub" id="sheetMeta"></p>
+<div class="statgrid">
+<div class="stat"><b id="stStage">—</b><span>Stage</span></div>
+<div class="stat"><b id="stDocs">—</b><span>Documents</span></div>
+<div class="stat"><b id="stNext">—</b><span>Next step</span></div>
+</div>
+<svg class="check" id="checkSvg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><path d="M26 41l10 10 18-20"/></svg>
+<button class="holdbtn" id="holdBtn"><span class="prog"></span><span id="holdLabel">Hold 1s to confirm consultation</span></button>
+<p class="sub" style="text-align:center;margin-top:10px">Chhorne par cancel ho jayega</p>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+setTimeout(()=>{$('#skeleton').classList.add('gone');countAll();reveal();},850);
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});$$('.reveal').forEach(el=>io.observe(el));}
+function roll(el,to){const t0=performance.now(),d=1100;function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString();if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+function countAll(){$$('[data-count]').forEach(el=>roll(el,+el.dataset.count));}
+const tabs=$$('.tab'),screens=$$('.screen'),pill=$('#tabPill');let cur=0;
+function placePill(){const t=tabs[cur];pill.style.left=t.offsetLeft+'px';pill.style.width=t.offsetWidth+'px';}
+function goTab(i){cur=i;tabs.forEach((t,j)=>t.classList.toggle('on',j===i));screens.forEach((s,j)=>s.classList.toggle('active',j===i));placePill();if(navigator.vibrate)navigator.vibrate(8);window.scrollTo({top:0,behavior:'smooth'});if(i===2)drawBars();countAll();}
+tabs.forEach((t,i)=>t.onclick=()=>goTab(i));addEventListener('resize',placePill);placePill();
+$('#darkBtn').onclick=()=>{document.body.classList.toggle('dark');$('#darkBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';};
+const patients=[
+['Ahmed R.','UAE · Knee replacement','Consultation','3/4','Doctor call'],
+['Fatima S.','UK · IVF enquiry','Documents','2/4','Reports'],
+['John M.','USA · Dental implants','Travel ready','4/4','Flight'],
+['Ayesha K.','Saudi Arabia · Hair transplant','Qualified','1/4','Consultation'],
+['Omar H.','Qatar · Cardiac checkup','Enquiry','0/4','AI call']];
+$('#patientList').innerHTML=patients.map((p,i)=>`<div class="item" onclick="openSheet(${i})"><div class="avatar">${['🦵','🌸','🦷','💇','❤️'][i]}</div><div class="meta"><b>${p[0]}</b><span>${p[1]}</span></div><span class="pill">${p[2]}</span><button class="heart" onclick="event.stopPropagation();this.classList.toggle('on');if(navigator.vibrate)navigator.vibrate(10)"><span class="fill"></span><i>♥</i></button></div>`).join('');
+function openSheet(i){const p=patients[i];$('#sheetName').textContent=p[0];$('#sheetMeta').textContent=p[1]+' · coordination only, doctor advises treatment';$('#stStage').textContent=p[2];$('#stDocs').textContent=p[3];$('#stNext').textContent=p[4];$('#checkSvg').classList.remove('show');$('#holdLabel').textContent='Hold 1s to confirm consultation';$('#sheetWrap').classList.add('open');$('#app').classList.add('receded');}
+function closeSheet(){$('#sheetWrap').classList.remove('open');$('#app').classList.remove('receded');}
+let holdT;const hb=$('#holdBtn'),hp=hb.querySelector('.prog');
+function holdStart(e){e.preventDefault();hp.style.transition='width 1s linear';hp.style.width='100%';holdT=setTimeout(()=>{$('#checkSvg').classList.add('show');$('#holdLabel').textContent='Consultation confirmed ✓';if(navigator.vibrate)navigator.vibrate([30,40,30]);},1000);}
+function holdEnd(){clearTimeout(holdT);if(!$('#checkSvg').classList.contains('show')){hp.style.transition='width .25s';hp.style.width='0';}}
+hb.addEventListener('pointerdown',holdStart);['pointerup','pointerleave','pointercancel'].forEach(ev=>hb.addEventListener(ev,holdEnd));
+function drawBars(){const data=[['Enquiry',128],['Qualified',64],['Consult',41],['Docs',29],['Travel',17]];const max=128;$('#bars').innerHTML=data.map(d=>`<div class="barcol"><div class="col" data-h="${Math.round(d[1]/max*118)}"></div><span>${d[0]}</span></div>`).join('');requestAnimationFrame(()=>setTimeout(()=>$$('#bars .col').forEach(c=>c.style.height=c.dataset.h+'px'),60));}
+$('#chatInput').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.value.trim())return;const v=e.target.value.trim();e.target.value='';$('#chat').insertAdjacentHTML('beforeend',`<div class="bubble me">${v.replace(/</g,'&lt;')}</div><div class="bubble bot">Shukriya! Ab treatment aur preferred city bata dein — doctor consultation mein medical advice dega.</div>`);});
+const colors=['#0d9488','#2563eb','#7c3aed','#db2777','#ea580c','#059669'];
+$('#swatches').innerHTML=colors.map((c,i)=>`<button class="swatch${i===0?' on':''}" style="background:${c}" onclick="setBrand('${c}',this)" aria-label="color"></button>`).join('');
+function setBrand(c,el){document.documentElement.style.setProperty('--brand',c);$$('.swatch').forEach(s=>s.classList.remove('on'));el.classList.add('on');}
+$('#nameInput').oninput=e=>$('#bizName').textContent=e.target.value||'Your Brand';
+$('#addrInput').oninput=e=>$('#bizAddr').textContent=e.target.value;
+$$('.switch').forEach(s=>s.onclick=()=>s.classList.toggle('on'));
+$('#saveBtn').onclick=function(){const p=this.querySelector('.prog');p.style.transition='width .9s ease';p.style.width='100%';$('#saveLabel').textContent='Saving…';setTimeout(()=>{$('#saveLabel').textContent='Saved ✓';if(navigator.vibrate)navigator.vibrate(20);setTimeout(()=>{p.style.width='0';$('#saveLabel').textContent='Save branding';},1400);},950);};
+$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{if(matchMedia('(hover:none)').matches)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-3px)`;});c.addEventListener('pointerleave',()=>c.style.transform='');});
+</script></body></html>
